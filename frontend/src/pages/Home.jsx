@@ -46,6 +46,35 @@ const Home = () => {
     } catch (err) { console.error(err); }
   };
 
+  const handleNewChat = async () => {
+    try {
+      const res = await fetch("http://localhost:3000/api/chats", {
+        method: "POST",
+        headers: { "Content-Type": "application/json", authorization: `Bearer ${user.token}` },
+        body: JSON.stringify({ prompt: "" })
+      });
+      const data = await res.json();
+      if (res.ok) {
+        setChats(prev => [data, ...prev]);
+        setSelectedChat(data);
+        setSidebarOpen(false);
+      }
+    } catch (err) { console.error(err); }
+  };
+
+  const handleDeleteChat = async (chatId) => {
+    try {
+      const res = await fetch(`http://localhost:3000/api/chats/${chatId}`, {
+        method: "DELETE",
+        headers: { authorization: `Bearer ${user.token}` }
+      });
+      if (res.ok) {
+        setChats(prev => prev.filter(c => c._id !== chatId));
+        if (selectedChat?._id === chatId) setSelectedChat(null);
+      }
+    } catch (err) { console.error(err); }
+  };
+
   const createNewChat = async (prompt) => {
     const res = await fetch("http://localhost:3000/api/chats", {
       method: "POST",
@@ -104,6 +133,8 @@ const Home = () => {
           chats={chats}
           selectedChat={selectedChat}
           onSelectChat={(chat) => { setSelectedChat(chat); setSidebarOpen(false); }}
+          onNewChat={handleNewChat}
+          onDeleteChat={handleDeleteChat}
         />
       </div>
       <div className="main-area">

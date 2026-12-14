@@ -23,14 +23,14 @@ const userSchema = new mongoose.Schema({
         age: Number,
         weight: Number,
         height: Number,
-        calories: Number
+        calories: Number , 
+        favoriteIngredients: [String], 
+        excludedIngredients: [String]
+
+
     },
     // الحقول الجديدة لخدمة منطق ChefGPT والحساسية
     allergies: {
-        type: [String],
-        default: []
-    },
-    wantedFood: {
         type: [String],
         default: []
     },
