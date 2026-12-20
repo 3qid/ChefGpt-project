@@ -1,0 +1,21 @@
+services:
+  - type: web
+    name: chefgpt
+    runtime: node
+    plan: free
+    repo: https://github.com/3qid/ChefGpt-project
+    branch: master
+    buildCommand: cd backend && npm install && cd ../frontend && npm install && npm run build
+    startCommand: cd backend && npm start
+    healthCheckPath: /h
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: MONGODB_URI
+        sync: false
+      - key: GEMINI_API_KEY
+        sync: false
+      - key: SECRET
+        generateValue: true
+      - key: FRONTEND_URL
+        sync: false

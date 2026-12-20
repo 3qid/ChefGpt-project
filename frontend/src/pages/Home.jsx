@@ -1,4 +1,4 @@
-import { useEffect, useState, useRef } from "react";
+﻿import { useEffect, useState, useRef } from "react";
 import Sidebar from "../components/Sidebar";
 import ChatWindow from "../components/ChatWindow";
 import MessageInput from "../components/MessageInput";
@@ -30,7 +30,7 @@ const Home = () => {
   const fetchChats = async () => {
     if (!user || !user.token) return;
     try {
-      const res = await fetch("http://localhost:3000/api/chats", {
+      const res = await fetch("/api/chats", {
         method: "GET",
         headers: { authorization: `Bearer ${user.token}` }
       });
@@ -48,7 +48,7 @@ const Home = () => {
 
   const handleNewChat = async () => {
     try {
-      const res = await fetch("http://localhost:3000/api/chats", {
+      const res = await fetch("/api/chats", {
         method: "POST",
         headers: { "Content-Type": "application/json", authorization: `Bearer ${user.token}` },
         body: JSON.stringify({ prompt: "" })
@@ -64,7 +64,7 @@ const Home = () => {
 
   const handleDeleteChat = async (chatId) => {
     try {
-      const res = await fetch(`http://localhost:3000/api/chats/${chatId}`, {
+      const res = await fetch(`/api/chats/${chatId}`, {
         method: "DELETE",
         headers: { authorization: `Bearer ${user.token}` }
       });
@@ -76,7 +76,7 @@ const Home = () => {
   };
 
   const createNewChat = async (prompt) => {
-    const res = await fetch("http://localhost:3000/api/chats", {
+    const res = await fetch("/api/chats", {
       method: "POST",
       headers: { "Content-Type": "application/json", authorization: `Bearer ${user.token}` },
       body: JSON.stringify({ prompt })
@@ -108,7 +108,7 @@ const Home = () => {
     }));
 
     try {
-      const res = await fetch(`http://localhost:3000/api/chats/${selectedChat._id}`, {
+      const res = await fetch(`/api/chats/${selectedChat._id}`, {
         method: "PATCH",
         headers: { "Content-Type": "application/json", authorization: `Bearer ${user.token}` },
         body: JSON.stringify({ text: userMessage })
@@ -139,7 +139,7 @@ const Home = () => {
       </div>
       <div className="main-area">
         <div className="chat-header">
-          <button className="menu-btn" onClick={() => setSidebarOpen(prev => !prev)}>☰</button>
+          <button className="menu-btn" onClick={() => setSidebarOpen(prev => !prev)}>âک°</button>
           <span className="chat-title">{selectedChat?.title || "Start a conversation"}</span>
         </div>
         <ChatWindow selectedChat={selectedChat} loading={loading} />
@@ -154,3 +154,4 @@ const Home = () => {
 };
 
 export default Home;
+

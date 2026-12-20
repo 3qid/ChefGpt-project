@@ -4,16 +4,16 @@ const mongoose = require('mongoose') ;
 const authroutes = require('./routes/authroutes');
 const chatRoutes = require('./routes/chatRoutes') ;
 const cors = require('cors') ;
-// تأكد أنه مكتوب هكذا:
-const User = require('./models/User');// init app & middleware
+const path = require('path');
+const User = require('./models/User');
 
 
  const Chat = require('./models/chat') ;
 const app = express()
-app.use(express.static('public')) ;
-app.use(express.json()) ;
-app.use(cors());
-
+app.use(cors({
+  origin: process.env.FRONTEND_URL || 'http://localhost:5173',
+  credentials: true
+}));
 app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
 
@@ -22,10 +22,10 @@ app.use((req, res ,next) => { console.log(`${new Date().toISOString()} - ${req.m
 
 const dbURI = process.env.MONGODB_URI 
 
-const url = process.env.port ; 
+const PORT = process.env.PORT || 3000; 
 
 mongoose.connect(dbURI)
-.then((result) => app.listen(url))
+.then((result) => app.listen(PORT, () => console.log(`Server running on port ${PORT}`)))
 .catch((err) => console.log(err)) ; 
 
 
@@ -38,4 +38,10 @@ app.use('/api/chats', chatRoutes) ;
 
 app.get('/h', (req, res) => {
  res.send('Hello World!')
+})
+
+app.use(express.static(path.join(__dirname, '..', 'frontend', 'dist')))
+
+app.use((req, res) => {
+ res.sendFile(path.join(__dirname, '..', 'frontend', 'dist', 'index.html'))
 })

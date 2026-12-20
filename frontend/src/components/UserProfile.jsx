@@ -1,4 +1,4 @@
-import { useState } from "react";
+﻿import { useState } from "react";
 import { useAuthContext } from "../hooks/useAuthContext";
 import { useLogout } from "../hooks/useLogout";
 
@@ -18,7 +18,7 @@ const UserProfile = ({ onClose }) => {
     if (!user?.token) return;
     setSaving(true);
     try {
-      const res = await fetch("http://localhost:3000/api/user/profile", {
+      const res = await fetch("/api/user/profile", {
         method: "PATCH",
         headers: {
           "Content-Type": "application/json",
@@ -109,7 +109,7 @@ const UserProfile = ({ onClose }) => {
               <span style={{ fontSize: "16px", fontWeight: 600, color: "var(--text-primary)" }}>
                 {name || user?.email?.split("@")[0] || "User"}
               </span>
-              <span style={{ fontSize: "14px", opacity: 0.5 }}>✏️</span>
+              <span style={{ fontSize: "14px", opacity: 0.5 }}>âœڈï¸ڈ</span>
             </div>
           )}
           <div style={{ fontSize: "12px", color: "var(--text-secondary)", marginTop: "4px" }}>
@@ -117,9 +117,9 @@ const UserProfile = ({ onClose }) => {
           </div>
           {!editing && (
             <div style={{ fontSize: "11px", color: "var(--text-secondary)", marginTop: "8px", textAlign: "left" }}>
-              {user?.wantedFood?.length > 0 && <div>❤️ {user.wantedFood.join(", ")}</div>}
-              {user?.unwantedFood?.length > 0 && <div>💔 {user.unwantedFood.join(", ")}</div>}
-              {user?.allergies?.length > 0 && <div>⚠️ {user.allergies.join(", ")}</div>}
+              {user?.wantedFood?.length > 0 && <div>â‌¤ï¸ڈ {user.wantedFood.join(", ")}</div>}
+              {user?.unwantedFood?.length > 0 && <div>ًں’” {user.unwantedFood.join(", ")}</div>}
+              {user?.allergies?.length > 0 && <div>âڑ ï¸ڈ {user.allergies.join(", ")}</div>}
             </div>
           )}
         </div>
@@ -156,3 +156,4 @@ const UserProfile = ({ onClose }) => {
 };
 
 export default UserProfile;
+
